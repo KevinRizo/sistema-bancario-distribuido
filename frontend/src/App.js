@@ -311,6 +311,40 @@ function App() {
   // DATOS GRAFICA
   // ========================================
 
+  const saldoHistorico = [];
+
+  if (datos && datos.transacciones) {
+
+    let saldoActual = datos?.saldo || 0;
+
+    const movimientosInvertidos = [...datos.transacciones].reverse();
+
+    movimientosInvertidos.forEach((movimiento) => {
+
+      saldoHistorico.push(saldoActual);
+
+      if (movimiento.tipo === 'deposito') {
+        saldoActual -= movimiento.monto;
+      }
+
+      if (movimiento.tipo === 'retiro') {
+        saldoActual += movimiento.monto;
+      }
+
+      if (movimiento.tipo === 'transferencia enviada') {
+        saldoActual += movimiento.monto;
+      }
+
+      if (movimiento.tipo === 'transferencia recibida') {
+        saldoActual -= movimiento.monto;
+      }
+
+    });
+
+    saldoHistorico.reverse();
+    console.log(saldoHistorico);
+  }
+
   const data = {
 
     labels: datos
@@ -321,13 +355,9 @@ function App() {
 
     datasets: [
       {
-        label: 'Monto',
+        label: 'Saldo de la cuenta',
 
-        data: datos
-          ? datos.transacciones.map(
-            (movimiento) => movimiento.monto
-          )
-          : [],
+        data: saldoHistorico,
 
         borderColor: '#2563eb',
 
