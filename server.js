@@ -21,7 +21,7 @@ async function conectarDB() {
 
     console.log("Conectado a MongoDB");
 
-    return client.db('banco_nexus');
+    return client.db('BancoNexus');
 }
 
 let db;

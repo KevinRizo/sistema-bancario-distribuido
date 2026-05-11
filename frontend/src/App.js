@@ -315,13 +315,14 @@ function App() {
 
   if (datos && datos.transacciones) {
 
-    let saldoActual = datos?.saldo || 0;
+    let saldoActual = datos.saldo;
+
+    // Agregar saldo inicial
+    saldoHistorico.push(saldoActual);
 
     const movimientosInvertidos = [...datos.transacciones].reverse();
 
     movimientosInvertidos.forEach((movimiento) => {
-
-      saldoHistorico.push(saldoActual);
 
       if (movimiento.tipo === 'deposito') {
         saldoActual -= movimiento.monto;
@@ -339,18 +340,19 @@ function App() {
         saldoActual -= movimiento.monto;
       }
 
+      saldoHistorico.push(saldoActual);
+
     });
 
     saldoHistorico.reverse();
-    console.log(saldoHistorico);
   }
 
   const data = {
 
     labels: datos
-      ? datos.transacciones.map(
+      ? ['Saldo Inicial', ...datos.transacciones.map(
         (_, index) => `Movimiento ${index + 1}`
-      )
+      )]
       : [],
 
     datasets: [
